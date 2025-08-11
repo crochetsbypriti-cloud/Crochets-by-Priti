@@ -1,0 +1,63 @@
+<!-- Crochets by Priti Website -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crochets by Priti</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; }
+    header { background-color: #f8d7da; padding: 1rem; text-align: center; }
+    nav { display: flex; flex-wrap: wrap; justify-content: center; background-color: #fff0f5; padding: 0.5rem; }
+    nav button { margin: 0.3rem; padding: 0.5rem 1rem; border: none; background-color: #f5c6cb; cursor: pointer; border-radius: 5px; }
+    nav button:hover { background-color: #f1aeb5; }
+    .products { display: flex; flex-wrap: wrap; justify-content: center; padding: 1rem; }
+    .product { border: 1px solid #ddd; border-radius: 5px; margin: 0.5rem; width: 200px; text-align: center; padding: 0.5rem; }
+    .product img { width: 100%; height: auto; border-radius: 5px; }
+    @media (max-width: 600px) { .product { width: 45%; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Crochets by Priti</h1>
+  </header>
+  <nav>
+    <button onclick="filterProducts('all')">All</button>
+    <button onclick="filterProducts('hair')">Hair Accessories</button>
+    <button onclick="filterProducts('amigurumi')">Amigurumi</button>
+    <button onclick="filterProducts('keychains')">Keychains</button>
+    <button onclick="filterProducts('plushies')">Plushies</button>
+    <button onclick="filterProducts('purse')">Purse</button>
+    <button onclick="filterProducts('handbags')">Handbags</button>
+    <button onclick="filterProducts('flowers')">Flowers</button>
+    <button onclick="filterProducts('bouquets')">Bouquets</button>
+    <button onclick="filterProducts('hampers')">Hampers</button>
+    <button onclick="filterProducts('lipbalm')">Lip Balm Holders</button>
+  </nav>
+  <section class="products" id="product-list">
+    <div class="product hair"><img src="placeholder.jpg" alt="Hair Accessory"><h3>Hair Accessory</h3></div>
+    <div class="product amigurumi"><img src="placeholder.jpg" alt="Amigurumi"><h3>Amigurumi</h3></div>
+    <div class="product keychains"><img src="placeholder.jpg" alt="Keychain"><h3>Keychain</h3></div>
+    <div class="product plushies"><img src="placeholder.jpg" alt="Plushie"><h3>Plushie</h3></div>
+    <div class="product purse"><img src="placeholder.jpg" alt="Purse"><h3>Purse</h3></div>
+    <div class="product handbags"><img src="placeholder.jpg" alt="Handbag"><h3>Handbag</h3></div>
+    <div class="product flowers"><img src="placeholder.jpg" alt="Flower"><h3>Flower</h3></div>
+    <div class="product bouquets"><img src="placeholder.jpg" alt="Bouquet"><h3>Bouquet</h3></div>
+    <div class="product hampers"><img src="placeholder.jpg" alt="Hamper"><h3>Hamper</h3></div>
+    <div class="product lipbalm"><img src="placeholder.jpg" alt="Lip Balm Holder"><h3>Lip Balm Holder</h3></div>
+  </section>
+
+  <script>
+    function filterProducts(category) {
+      const products = document.querySelectorAll('.product');
+      products.forEach(product => {
+        if (category === 'all' || product.classList.contains(category)) {
+          product.style.display = 'block';
+        } else {
+          product.style.display = 'none';
+        }
+      });
+    }
+  </script>
+</body>
+</html>
